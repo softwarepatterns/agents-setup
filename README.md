@@ -60,21 +60,27 @@ Pin a **tag**. Estate skills use per-skill tags `<skill-id>/vMAJOR.MINOR.PATCH`
 (example: `forgejo/v0.2.2`, `external-references/v0.2.0`). Older catalog-wide
 tags `v0.1.0`–`v0.6.0` still exist but are not the pattern for new releases.
 
+Pin with a **`#ref` fragment, not `@`**. The `npx skills` CLI reads
+`owner/repo@X` as a version ref only when `X` is a bare semver (e.g. `v0.6.0`)
+or a commit SHA. A per-skill tag like `forgejo/v0.2.2` is parsed as a *skill
+filter* instead, so the install resolves from `main` and the lockfile records
+`ref: null` — silently unpinned. The `#` fragment always pins the ref.
+
 ```bash
 # GitHub mirror + per-skill tag (typical for npx skills)
-npx skills add 'softwarepatterns/agents-setup@forgejo/v0.2.2' \
+npx skills add 'softwarepatterns/agents-setup#forgejo/v0.2.2' \
   -s forgejo -a opencode -y --full-depth
 
-npx skills add 'softwarepatterns/agents-setup@external-references/v0.2.0' \
+npx skills add 'softwarepatterns/agents-setup#external-references/v0.2.0' \
   -s external-references -a opencode -y --full-depth
 
 # Several skills from one catalog-wide legacy tag (only if you intend that pin)
-npx skills add 'softwarepatterns/agents-setup@v0.6.0' \
+npx skills add 'softwarepatterns/agents-setup#v0.6.0' \
   -s external-references -s forgejo -a opencode -y --full-depth
 
 # Primary Forgejo over SSH + tag
 npx skills add \
-  'ssh://git@forgejo.softwarepatterns.com:2222/softwarepatterns/agents-setup.git@forgejo/v0.2.2' \
+  'ssh://git@forgejo.softwarepatterns.com:2222/softwarepatterns/agents-setup.git#forgejo/v0.2.2' \
   -s forgejo -a opencode -y --full-depth
 ```
 
@@ -149,5 +155,5 @@ GitHub mirror.
 ## Versioning skills
 
 Memorable releases use tag `<skill-id>/vMAJOR.MINOR.PATCH` on the release
-commit (see `AGENTS.md`). Consumers pin that tag in `npx skills add …@tag` or
+commit (see `AGENTS.md`). Consumers pin that tag in `npx skills add …#tag` or
 `gh skill install … --pin tag`.

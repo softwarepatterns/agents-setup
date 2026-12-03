@@ -1,13 +1,11 @@
 ---
 name: spec-driven-design
 
-description: Create, maintain, review, and implement software specifications. Use when defining desired behavior, making design decisions, or changing software governed by specifications.
+description: Create, maintain, review, and implement software specifications. Use when defining desired behavior, making design decisions, or reviewing software.
 
 ---
 
 # Spec-Driven Design
-
-## Purpose
 
 Specifications are authoritative desired behavior, independent of implementation. They preserve decisions and rationale so agents stay consistent. Implementation follows the specification.
 
@@ -62,7 +60,7 @@ A specification is written for probabilistic agents who may read it once, partia
 
 **Be specific** A rule must always pass or fail without deliberation. Vague principles ("handle errors gracefully", "keep it simple") must be deleted, or violations become indistinguishable from compliance. Good: "Clients may only branch on `code`; providing any other variance in error responses is illegal," with the exact violating string (`"detail": "pq: duplicate key value violates unique constraint"`) beside the compliant one. Bad: "errors should be consistent and informative."
 
-**Issue verdicts** Write in the imperative present, never passive. A spec is not a negotiation, or a history.
+**Issue verdicts** Write in the imperative present, never passive. A spec is not a negotiation or a history.
 
 **Never ban without the replacement.** Agents cannot handle a lack; a ban without a replacement leaves a gap the next agent fills randomly. "Never do this" is mistaken as permission to improvise, so always provide the recommended alternatives. Good: "Never inject stack traces into HTTP responses, instead add a catalog code for the situation." Good: "Never delete a user's data without showing a warning dialog." Bad: "Dynamic content in error responses is banned." because agents will try to negotiate, and a spec is not a negotiation.
 
@@ -84,7 +82,7 @@ Intentional technical constraints are normative (required protocol, database cap
 
 ### Preserve reasoning
 
-Rules without rationale are at risk, or are a risk to the product. Never delete the rationale or examples from a rule. Examples of rationale include why the decision was needed, when it applies, what it would look like if the rule didn't exist and what it looks like since it does. Use recognizable keywords and code samples so agents identify the decision at temptation. Do not restate the rule as its rationale. Do not invent artificial keyword lists or require a formal rule/rationale/example tuple or heading. Compress the rule via key words and phrases with dense recurrence across prose.
+Rules without rationale are at risk, or are a risk to the product. Never delete the rationale or examples from a rule. Examples of rationale include why the decision was needed, when it applies, what it would look like if the rule didn't exist and what it looks like since it does. Use recognizable keywords and code samples so agents identify the decision at temptation. Do not restate the rule as its rationale. Do not invent artificial keyword lists or require a formal rule/rationale/example tuple or heading. Compress the rule via key words and phrases with dense recurrence across prose. Compress the concept into a single paragraph or section. NEVER spread a rule across multiple documents or a document.
 
 Example: authentication logic must remain independent of the HTTP framework. Authentication is shared by HTTP handlers, background workers, and command-line tools; a framework dependency would prevent those environments from using the same authentication logic. A new authentication feature never introduces a dependency on the HTTP handler framework into the shared authentication crate.
 
@@ -94,7 +92,7 @@ Write for retrieval ammo. Agents are probabilistic: a rule survives only if reco
 
 **Compress.** Short documents get read; long ones get sampled. Delete any sentence that neither states, justifies, nor demonstrates a rule. Present a rule with its rationale and examples to achieve keyword coverage, including matching code samples.
 
-**Dense keywords.** The rule's vocabulary recurs across rule, rationale, and examples — including the words an agent holds at the moment of temptation: the library name, the flag, the synonym. "Detail override" catches the agent typing `detail`; "injection" catches the one constructing a string. A rule stated once, under one name, is found by no one.
+**Dense keywords.** The rule's vocabulary recurs across rule, rationale, and examples — including the words an agent holds at the moment of temptation: the library name, the flag, the synonym. "Detail override" catches the agent typing `detail`; "injection" catches the one constructing a string.
 
 All feature documents must be less than 500 lines. Do not delete keywords. Do not delete rules, rationale or examples. Compress until potential agent or human coherence risk or loss of information, then ask for permission to split the document into smaller features.
 
@@ -131,31 +129,68 @@ Do not add empty sections or boilerplate simply to satisfy a template.
 
 ## Document structure and ordering
 
-### Required headings
+Required headings give agents predictable locations and enable structural validation. Every specification MUST contain the following headings with the associated meanings, in this order. The first spelling is canonical; alternate spellings are accepted.
 
-Every specification MUST contain the following headings, in this order:
+### `# <title>`
 
-1. `# [Specification title]`
-2. `## Summary`
-3. `## Purpose and Motivation`
-4. `## Scope`
-5. `## Design`
-6. `## Requirements`
-7. `## Considerations`
-8. `## Alternatives and Trade-offs`
-9. `## Open Questions`
+The title of the spec. It names the subject; nothing else.
 
-Do not omit, rename, or reorder required headings. Additional headings are permitted beneath this structure.
+### `## What` (or `## What is it?`, `## Overview`)
 
-**Design** vs **Requirements**: Design is the accepted mental model; Requirements are the normative MUST / NEVER / SHOULD / MAY. Do not bury obligations in design prose.
+What it is: a simplified description of the topic and what is the intended outcome in 
+1-3 sentences. NEVER repeats any rules from the Requirements section. NEVER a summary of rules, constraints, or mechanics. NEVER EARS.
 
-A section may be concise. Do not add empty boilerplate. Required headings give agents predictable locations and enable structural validation.
+### `## Why` (or `## Motivation`, `## Context`, `## Background`)
+
+Why does it exist; name and describe the problem being solved. This is a justification 
+of the topic.
+
+NEVER a list of requirements or their individual justifications; those live in the Requirements section below.
+
+### `## Where` (or `## Scope`)
+
+Describe the specific situations, frameworks, UI components, topologies, infra or events where this document's topic applies. NEVER references other files or paths unless the topic is built on top of or deliberately modifies another topic by definition. NEVER create backlinks to usages, but others may point to this file to avoid duplication when describing their integration or use of 
+this principle, capability or feature.
+
+### `## Mental Model` (or `## Design`)
+
+What is the established vocabulary in this domain? Are we introducing new vocabulary? Define both established and new vocabulary and explain the relationships. All terminology in the document is bound by this section, and each must be defined relative to the specification's scope and purpose, not in general.
+
+New vocabulary cannot be a synonym for established vocabulary. When it exists, vocabulary MUST be the established domain term, the accepted computer-science term, or the correct client/server term. NEVER make up new words or definitions when established domain terms exist. 
+
+NEVER use overly broad terms, such as using general "permissions" when you mean billing entitlements or quota. NEVER misuse nearby terms, such as consumer/producer (suggesting consumption) or subscribe/publish (suggesting tracked listeners) when you mean pure reader/writer. Be specific. Use the well-known and exact definitions. Misleading terms or made up words MUST be immediately deleted -- reviewers MUST block and request changes. Dependency precedent is not an excuse; upstream mistakes are not permission to be misleading.
+
+### `## Requirements`
+
+The normative MUST / NEVER / SHOULD / MAY — every rule named, falsifiable,
+and stated in exactly one place.
+
+### `## Consequences` (or `## Costs`, `## Fallout`)
+
+What a reader of these decisions will run into: fallout, costs, and
+interactions that follow from the rules but are not themselves rules. NEVER
+process, test, or progress guidance.
+
+### `## Alternatives` (or `## Rejected Solutions`)
+
+The rejected options and why they lost. NEVER strawmen; every entry is a
+decision someone could plausibly make.
+
+### `## Open Questions`
+
+Genuinely undecided decisions that block implementation. NEVER a question
+the document has answered, a violation, a coverage gap, or deferred work —
+record those as violations, gaps, or plans.
+
+A section with nothing to say is written as None. — padding it with content that belongs elsewhere is a violation.
+
+Do not omit, rename, or reorder required headings. Additional headings are permitted beneath this structure. A section MUST be concise. Do not add empty boilerplate, empty sections instead say "None". 
 
 ### Order content by confidence
 
-Hard, accepted decisions must appear before guidance, suggestions, and speculation. The required structure encodes the order: **Design** and **Requirements** carry accepted direction, **Considerations** carries consequences, **Alternatives and Trade-offs** carries the rejected, **Open Questions** carries the unresolved. Do not present speculation as accepted design. Do not place unresolved proposals among mandatory requirements.
+Hard, accepted decisions must appear before guidance, suggestions, and speculation. The required structure encodes the order. NEVER present speculation as requirements.
 
-When a section mixes established and uncertain material, subhead: accepted first.
+When a section mixes established and uncertain material, subhead accepted first.
 
 ### Move material when confidence changes
 
@@ -207,6 +242,7 @@ Review for: ambiguous or unverifiable requirements; missing failure behavior; co
 
 - Read relevant specifications before changing governed behavior.
 - Preserve rationale; keep concepts recognizable; desired state only—no progress or incidental detail in specs.
+- Ensure each rule only appears once and in the correct section. Keyword recurrence must cluster in or directly after the rule.
 - Apply higher-level direction; justify exceptions explicitly; never invent unspecified product behavior.
 - Move speculation below established direction.
 - Ask when decisions are missing; update specs only on accepted decision changes; commit specs separately from implementation.

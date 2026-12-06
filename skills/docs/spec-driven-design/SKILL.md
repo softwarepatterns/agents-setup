@@ -113,7 +113,7 @@ EARS is useful for conditionals:
 
 Use structured language where it improves precision. Do not force every sentence into EARS. Requirements MUST be clear, necessary, consistent, and verifiable—not vague. BAD: "handle errors gracefully", BAD: "respond quickly". Keep requirements focused; do not fragment unnecessarily.
 
-**Named, not numbered.** Requirements must be named, not numbered, so citations stay stable. Numbers are an unstable identifier—one insertion renumbers every requirement after it, and every comment, test, or review that cited the old number suddenly points at the wrong rule or at nothing. A name survives reordering. Good: cite "Adapters live in the port" or "the batch law"; bad — cite "R7", which becomes "R8" after one edit and erodes trust in every document that referenced it.
+**Named, not numbered.** Requirements must be named, not numbered, so citations stay stable. Numbers are an unstable identifier—one insertion renumbers every requirement after it, and every comment, test, or review that cited the old number suddenly points at the wrong rule or at nothing. A name survives reordering. Good: cite "Adapters live in the port" or "Use batches"; bad — cite "R7", which becomes "R8" after one edit and erodes trust in every document that referenced it.
 
 ### Use examples carefully
 

@@ -22,8 +22,7 @@ forgejo repos issues comments delete --owner O --repo R --issue N --comment <id>
 
 Prefer `--body-file <path>` over inline flags for any non-trivial JSON.
 Write the file, pass the path, delete the temp file after success if it
-contained nothing secret (PR bodies are not secrets; tokens never go in body
-files).
+contained nothing secret.
 
 ## Body scanner gotcha
 

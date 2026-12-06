@@ -1,9 +1,9 @@
 ---
-name: honesty-pass-ts
+name: structural-honesty-ts
 description: Use when TypeScript code must be forced into honest contracts. This skill defines mandatory rules for functions whose names, return types, and caller behavior do not agree.
 ---
 
-# Honesty Pass
+# Structural Honesty
 
 This is a hard gate. These are mandatory rules. If code violates a rule, rewrite the code.
 
@@ -458,7 +458,7 @@ It fails on:
 
 ## Workflow
 
-Review the current changeset only for honesty.
+Review the current changeset only for structural honesty. This is not a vague concept of "honesty", but specific patterns defined above.
 
 Use the examples and rules above as hard gates. Do not excuse, defer, or normalize dishonest code because it is small, convenient, or already working.
 

@@ -5,7 +5,6 @@ description: Create, maintain, review documentation ownership boundaries for rea
 
 ---
 
-
 # Readme Ownership
 
 Documentation MUST follow ownership boundaries. README.md files only describe what is within its scope. File-level comments only describe that file.
@@ -26,8 +25,6 @@ A README file MUST include in its prose:
 - **Examples** - demonstrated usage of the contents
 
 README files NEVER describe or link to files above or outside their own directory, but may link to remote repositories or documentation. Rules and invariants MUST be placed in the lowest, nearest README whose directory contains its full scope.
-
-
 
 ## File-level comments
 

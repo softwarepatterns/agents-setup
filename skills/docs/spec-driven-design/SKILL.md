@@ -58,15 +58,15 @@ Higher-level specifications establish the default direction for lower-level spec
 
 A specification is written for probabilistic agents who may read it once, partially, and under pressure.
 
-**Be specific** A rule must always pass or fail without deliberation. Vague principles ("handle errors gracefully", "keep it simple") must be deleted, or violations become indistinguishable from compliance. Good: "Clients may only branch on `code`; providing any other variance in error responses is illegal," with the exact violating string (`"detail": "pq: duplicate key value violates unique constraint"`) beside the compliant one. Bad: "errors should be consistent and informative."
+Be specific. A rule must always pass or fail without deliberation. Vague principles ("handle errors gracefully", "keep it simple") must be deleted, or violations become indistinguishable from compliance. Good: "Clients may only branch on `code`; providing any other variance in error responses is illegal," with the exact violating string (`"detail": "pq: duplicate key value violates unique constraint"`) beside the compliant one. Bad: "errors should be consistent and informative."
 
-**Issue verdicts** Write in the imperative present, never passive. A spec is not a negotiation or a history.
+Issue verdicts. Write in the imperative present, never passive. A spec is not a negotiation or a history.
 
-**Never ban without the replacement.** Agents cannot handle a lack; a ban without a replacement leaves a gap the next agent fills randomly. "Never do this" is mistaken as permission to improvise, so always provide the recommended alternatives. Good: "Never inject stack traces into HTTP responses, instead add a catalog code for the situation." Good: "Never delete a user's data without showing a warning dialog." Bad: "Dynamic content in error responses is banned." because agents will try to negotiate, and a spec is not a negotiation.
+Never ban without the replacement. Agents cannot handle a lack; a ban without a replacement leaves a gap the next agent fills randomly. "Never do this" is mistaken as permission to improvise, so always provide the recommended alternatives. Good: "Never inject stack traces into HTTP responses, instead add a catalog code for the situation." Good: "Never delete a user's data without showing a warning dialog." Bad: "Dynamic content in error responses is banned." because agents will try to negotiate, and a spec is not a negotiation.
 
-**Hedging is poison** Every hedge ("where possible", "generally", "preferably", "where the toolchain allows") is a hole in the rule. An agent under pressure may erroneously interpret hedges as an emergency recommendation instead of danger. All hedging language must be immediately deleted. All genuine exceptions must be stated explicitly and scoped to avoid the danger. Bad: "All thrown errors must be caught unless needed." Good: "All thrown errors must be caught, except for specific listed errors caught by middleware."
+Hedging is poison. Every hedge ("where possible", "generally", "preferably", "where the toolchain allows") is a hole in the rule. An agent under pressure may erroneously interpret hedges as an emergency recommendation instead of danger. All hedging language must be immediately deleted. All genuine exceptions must be stated explicitly and scoped to avoid the danger. Bad: "All thrown errors must be caught unless needed." Good: "All thrown errors must be caught, except for specific listed errors caught by middleware."
 
-**Never list as open a question the document has answered.** Don't relitigate the rule inside its own document with such duplication. A violation is not a question; record it as a violation. A gap in enforcement is not a question; record it as a gap. Only genuinely undecided product decisions belong in Open Questions.
+Never list as open a question the document has answered. Don't relitigate the rule inside its own document with such duplication. A violation is not a question; record it as a violation. A gap in enforcement is not a question; record it as a gap. Only genuinely undecided product decisions belong in Open Questions.
 
 ### Describe desired state
 
@@ -90,9 +90,11 @@ Example: authentication logic must remain independent of the HTTP framework. Aut
 
 Write for retrieval ammo. Agents are probabilistic: a rule survives only if recognized at the moment of temptation.
 
-**Compress.** Short documents get read; long ones get sampled. Delete any sentence that neither states, justifies, nor demonstrates a rule. Present a rule with its rationale and examples to achieve keyword coverage, including matching code samples.
+Compress. Short documents get read; long ones get sampled. Delete any sentence that neither states, justifies, nor demonstrates a rule. Present a rule with its rationale and examples to achieve keyword coverage, including matching code samples.
 
-**Dense keywords.** The rule's vocabulary recurs across rule, rationale, and examples — including the words an agent holds at the moment of temptation: the library name, the flag, the synonym. "Detail override" catches the agent typing `detail`; "injection" catches the one constructing a string.
+Use dense sentences. The rule's vocabulary recurs across rule, rationale, and examples — including the words an agent holds at the moment of temptation: the library name, the flag, the synonym. "Detail override" catches the agent typing `detail`; "injection" catches the one constructing a string.
+
+Immediately delete flowery or metaphoric words or language, as artifically broadened language damages retrival.
 
 All feature documents must be less than 500 lines. Do not delete keywords. Do not delete rules, rationale or examples. Compress until potential agent or human coherence risk or loss of information, then ask for permission to split the document into smaller features.
 
@@ -113,7 +115,7 @@ EARS is useful for conditionals:
 
 Use structured language where it improves precision. Do not force every sentence into EARS. Requirements MUST be clear, necessary, consistent, and verifiable—not vague. BAD: "handle errors gracefully", BAD: "respond quickly". Keep requirements focused; do not fragment unnecessarily.
 
-**Named, not numbered.** Requirements must be named, not numbered, so citations stay stable. Numbers are an unstable identifier—one insertion renumbers every requirement after it, and every comment, test, or review that cited the old number suddenly points at the wrong rule or at nothing. A name survives reordering. Good: cite "Adapters live in the port" or "Use batches"; bad — cite "R7", which becomes "R8" after one edit and erodes trust in every document that referenced it.
+Requirements must be named, not numbered, so citations stay stable. Numbers are an unstable identifier—one insertion renumbers every requirement after it, and every comment, test, or review that cited the old number suddenly points at the wrong rule or at nothing. A name survives reordering. Good: cite "Adapters live in the port" or "Use batches"; bad — cite "R7", which becomes "R8" after one edit and erodes trust in every document that referenced it.
 
 ### Use examples carefully
 
@@ -123,7 +125,7 @@ Examples distinguish intended behavior from plausible alternatives. Examples rei
 
 Use non-goals, assumptions, constraints, and failure behavior to clarify the intended feature. Record assumptions rather than presenting those assumptions as decisions. Identify unresolved decisions instead of allowing implementation agents to invent answers. Include non-goals when likely interpretations could expand scope.
 
-**Non-goals** never name other specification files, paths, or folders; a non-goal uses only ideas that belong to this specification's subject. Bad: "Does not cover projects/ or the-shell/." Bad: "See projects.md for workshops." Good: "This surface does not host multi-panel docking workspaces." 
+Non-goals never name other specification files, paths, or folders; a non-goal uses only ideas that belong to this specification's subject. Bad: "Does not cover projects/ or the-shell/." Bad: "See projects.md for workshops." Good: "This surface does not host multi-panel docking workspaces." 
 
 Do not add empty sections or boilerplate simply to satisfy a template.
 
@@ -232,7 +234,7 @@ Read the relevant specification in full, plus applicable higher-level direction 
 
 ## Verification and review
 
-**Verification** asks whether implementation satisfies the specification. **Validation** asks whether the specification describes the intended system.
+Verification asks whether implementation satisfies the specification. Validation asks whether the specification describes the intended system.
 
 Evidence: tests, static analysis, benchmarks, inspection, formal analysis where justified. Keep useful links from requirements to evidence; no mandated identifier scheme.
 

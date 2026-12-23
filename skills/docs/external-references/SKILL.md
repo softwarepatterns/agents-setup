@@ -167,7 +167,7 @@ When removing, keep useful historical context without retaining harmful content.
 
 Distinguish what an external source says from what an agent observed or concluded. Never present interpretation as established external fact.
 
-**Maintain source links.** Every externally sourced finding retains a direct link to the supporting source—specific docs page, standard section, issue, discussion, release note, or upstream example—not only a project homepage. Preserve links when editing. Corrections link new evidence without removing the original source.
+Every externally sourced finding retains a direct link to the supporting source—specific docs page, standard section, issue, discussion, release note, or upstream example—not only a project homepage. Preserve links when editing. Corrections link new evidence without removing the original source.
 
 Sources: official docs; standards; maintainer discussions; upstream trackers; release notes; upstream source and examples; reproducible experiments.
 
